@@ -1,0 +1,16 @@
+.chatContainer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: auto;
+  scroll-behavior: smooth;
+  background-color: #f8f9fa;
+  min-height: 300px;
+}
+.header {
+  padding: 10px;
+  background: #007bff;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+}

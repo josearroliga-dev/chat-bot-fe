@@ -1,0 +1,16 @@
+.chatBtn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.chatBtn:hover,
+.chatBtn:focus {
+  background: #0056b3;
+  box-shadow: 0 0 0 2px #80bdff;
+}
