@@ -1,8 +1,15 @@
 import { useEffect, useRef } from "react";
 import styles from "./MessageList.module.css";
 
-const MessageList = ({ messages, setDefaultQuestion }) => {
-  const messagesEndRef = useRef(null);
+import type { MessageStored } from "../../types/Chat";
+
+interface MessageListProps {
+  messages: MessageStored[];
+  setDefaultQuestion: (text: string) => void;
+}
+
+const MessageList = ({ messages, setDefaultQuestion }: MessageListProps) => {
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setTimeout(() => {
@@ -14,12 +21,12 @@ const MessageList = ({ messages, setDefaultQuestion }) => {
 
   return (
     <div className={styles.messages} role="list">
-      {messages.map((msg, idx) => (
+      {messages.map((msg: MessageStored, idx: number) => (
         <div
           key={idx}
           role="listitem"
           className={msg.sender === "user" ? styles.userMsg : styles.botMsg}
-          onClick={msg.isRelated ? () => setDefaultQuestion(msg.text) : undefined}
+          onClick={msg.isRelatedQuestion ? () => setDefaultQuestion(msg.text) : undefined}
         >
           {msg.text}
         </div>

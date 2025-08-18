@@ -2,10 +2,13 @@ import { useState, useEffect, useCallback } from "react";
 import MessageList from "../message-list/MessageList";
 import MessageInput from "../message-input/MessageInput";
 import { sendMessageToAPI, getGreetingMessage } from "../../service/chat-api";
+
+import type { Message, MessageStored } from "../../types/Chat";
+
 import styles from "./ChatContainer.module.css";
 
 const ChatContainer = () => {
-  const [messages, setMessages] = useState([]);
+  const [messages, setMessages] = useState<MessageStored[]>([]);
   const [defaultQuestion, setDefaultQuestion] = useState("");
 
   useEffect(() => {
@@ -18,19 +21,19 @@ const ChatContainer = () => {
         });
   }, []);
 
-  const handleResponse = useCallback((response) => {
-    const botMessages = response.map(msg => ({
+  const handleResponse = useCallback((response: Message[]) => {
+    const botMessages: MessageStored[] = response.map(msg => ({
       sender: "bot",
       text: msg.text,
-      isRelated: msg.isRelatedQuestion
+      isRelatedQuestion: msg.isRelatedQuestion
     }));
     setMessages(prev => [...prev, ...botMessages]);
   }, []);
 
-  const handleSend = useCallback(async (text) => {
+  const handleSend = useCallback(async (text: string) => {
     setMessages(prev => [...prev, { sender: "user", text }]);
     try {
-      const response = await sendMessageToAPI(text);
+      const response: Message[] = await sendMessageToAPI(text);
       handleResponse(response);
     } catch (error) {
       console.error("Failed to send message:", error);

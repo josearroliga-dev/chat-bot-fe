@@ -3,7 +3,7 @@ import ChatBtn from "./chat-btn/ChatBtn";
 import Modal from "./modal/Modal";
 import ChatContainer from "./chat-container/ChatContainer";
 
-export default function ChatBot() {
+const ChatBot = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -15,3 +15,5 @@ export default function ChatBot() {
     </>
   );
 }
+
+export default ChatBot;

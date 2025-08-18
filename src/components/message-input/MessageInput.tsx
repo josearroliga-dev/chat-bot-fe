@@ -2,11 +2,15 @@ import { useState, useEffect } from "react";
 
 import styles from "./MessageInput.module.css";
 
+interface MessageInputProps {
+  onSend: (text: string) => void;
+  defaultValue: string; 
+};
 
-export default function MessageInput({ onSend, defaultValue = "" }) {
+const MessageInput = ({ onSend, defaultValue = "" }: MessageInputProps) => {
   const [text, setText] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!text.trim()) return;
     onSend(text);
@@ -14,7 +18,9 @@ export default function MessageInput({ onSend, defaultValue = "" }) {
   };
 
   useEffect(() => {
-    setText(defaultValue);
+    if (defaultValue) {
+      setText(defaultValue);
+    }
   }, [defaultValue]);
 
   return (
@@ -30,3 +36,5 @@ export default function MessageInput({ onSend, defaultValue = "" }) {
     </form>
   );
 }
+
+export default MessageInput;
