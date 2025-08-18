@@ -4,13 +4,13 @@ import styles from "./MessageInput.module.css";
 
 interface MessageInputProps {
   onSend: (text: string) => void;
-  defaultValue: string | null; 
+  defaultValue: string; 
 };
 
-export default function MessageInput({ onSend, defaultValue }: MessageInputProps) {
+const MessageInput = ({ onSend, defaultValue = "" }: MessageInputProps) => {
   const [text, setText] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!text.trim()) return;
     onSend(text);
@@ -36,3 +36,5 @@ export default function MessageInput({ onSend, defaultValue }: MessageInputProps
     </form>
   );
 }
+
+export default MessageInput;
