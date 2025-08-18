@@ -14,7 +14,7 @@ const fetchFromAPI = async (path, options = {}) => {
   }
 };
 
-const sendMessageToAPI = async (message) => {
+const sendMessageToAPI = async (message : string) => {
   return fetchFromAPI("/message", {
     method: "POST",
     headers: { "Content-Type": "application/json" },

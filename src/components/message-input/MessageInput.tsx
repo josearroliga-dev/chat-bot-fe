@@ -2,8 +2,12 @@ import { useState, useEffect } from "react";
 
 import styles from "./MessageInput.module.css";
 
+interface MessageInputProps {
+  onSend: (text: string) => void;
+  defaultValue: string | null; 
+};
 
-export default function MessageInput({ onSend, defaultValue = "" }) {
+export default function MessageInput({ onSend, defaultValue }: MessageInputProps) {
   const [text, setText] = useState("");
 
   const handleSubmit = (e) => {
@@ -14,7 +18,9 @@ export default function MessageInput({ onSend, defaultValue = "" }) {
   };
 
   useEffect(() => {
-    setText(defaultValue);
+    if (defaultValue) {
+      setText(defaultValue);
+    }
   }, [defaultValue]);
 
   return (

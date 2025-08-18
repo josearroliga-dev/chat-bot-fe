@@ -79,6 +79,23 @@ npm run preview
 
 ---
 
+# CSS Modules TypeScript Support
+
+This project uses [typed-css-modules](https://github.com/skovy/typed-css-modules) to provide type safety and autocomplete for CSS modules in TypeScript files.
+
+## How to generate CSS module type definitions
+
+After adding or updating CSS module files, run:
+
+```
+npx tcm src
+```
+
+This will generate `.d.ts` files for all CSS modules in the `src` directory, allowing TypeScript to recognize your CSS class names.
+
+---
+
+
 ## 🙌 Acknowledgments
 
 * [Vite Documentation](https://vitejs.dev/)
